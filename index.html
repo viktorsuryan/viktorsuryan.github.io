@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Infrastruktur Bandara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-learning: an open reference for students, practitioners and researchers
+   IDEA the airfield sign system: black panels with yellow lettering, yellow panels with black, red for mandatory
+   PICTURE a runway drawn live to scale: base length plus each correction stacked on as the inputs move
+   COLOUR asphalt #17191c, sign yellow #ffc400, runway white, mandatory red #d7262e
+   TYPE Barlow Condensed (sign lettering) + Barlow
+   LAYOUT nav strip; hero: title over full-width runway, calculator inputs left, result right; then bands. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--ink:light-dark(#15171a,#ecebe6);--soft:light-dark(#55595f,#a6aab0);--line:light-dark(#d6d4cc,#2c3035);--panel:light-dark(#ffffff,#1a1d20);--asph:#17191c;--yel:#ffc400;--red:#d7262e;--wht:#f5f5f2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,44px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--asph);color:var(--wht);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none;flex:none}
+.brand b{background:var(--yel);color:var(--asph);padding:2px 8px;border-radius:3px}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.links a{flex:none;text-decoration:none;font:500 17px "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:3px;color:#d8d8d2}
+.links a:hover,.links a:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.hero{background:var(--asph);color:var(--wht)}
+.hero h1{font-size:clamp(38px,5.2vw,58px);font-weight:700;max-width:16ch}
+.lede{color:#c9cac4;font-size:17px;max-width:62ch;margin-top:12px}
+.sign{display:inline-flex;align-items:center;gap:6px;font:700 15px "Barlow Condensed",sans-serif;padding:3px 9px;border-radius:3px;background:var(--yel);color:var(--asph)}
+.sign.k{background:var(--asph);color:var(--yel);border:2px solid var(--yel)}
+.sign.r{background:var(--red);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.fig{position:relative;height:190px;margin:8px 0 22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.inputs label{display:block;font-size:14px;color:#c9cac4;margin-bottom:5px}
+.inputs input{width:100%;font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:4px;border:1px solid #474b51;background:#22252a;color:var(--wht)}
+.inputs input:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.presets{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.presets button,.btn{font:600 16px "Barlow Condensed",sans-serif;min-height:44px;padding:8px 14px;border-radius:4px;border:2px solid var(--yel);background:transparent;color:var(--yel);cursor:pointer}
+.presets button:hover,.presets button:focus-visible,.btn:hover{background:var(--yel);color:var(--asph);outline:none}
+.res{background:#202327;border-radius:6px;padding:20px;border:1px solid #33373c}
+.big{font:700 clamp(46px,6vw,66px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.big small{font-size:.42em;color:var(--wht);margin-left:6px}
+.sum{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.sum td{padding:6px 0;border-top:1px solid #33373c}
+.sum td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{margin-top:12px;font-size:14px;padding:8px 10px;border-radius:4px;background:var(--red);color:#fff;display:none}
+.note{font-size:13px;color:#a8aaa4;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--soft)}
+.card ul{margin:0;padding-left:18px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px;align-items:start}
+.split>div:first-child p{color:var(--soft);margin-top:12px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.row p{color:var(--soft);font-size:15px}
+.row .st{font-size:13px;color:var(--soft);white-space:nowrap}
+.tag{font:700 15px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:4px 8px;border-radius:3px;background:var(--asph);color:var(--yel)}
+.alt{background:light-dark(#e9e7e0,#181a1d)}
+.dark{background:var(--asph);color:var(--wht)}
+.dark .card{background:#202327;border-color:#33373c}
+.dark .card p,.dark .card ul{color:#c2c3bd}
+#q{width:100%;max-width:420px;font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:16px}
+#q:focus-visible{outline:3px solid var(--yel)}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.term h3{font-size:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.term h3 span{font:500 16px Barlow,sans-serif;color:var(--soft)}
+.term p{font-size:15px;color:var(--soft);margin-top:4px}
+.empty{color:var(--soft);display:none}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.about p{color:var(--soft);margin-top:10px}
+.facts{display:grid;gap:8px}
+.facts div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:8px}
+.facts span:first-child{color:var(--soft)}
+.facts span:last-child{text-align:right}
+footer{background:var(--asph);color:#c9cac4;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mark{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.calc,.split,.about{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inputs,.gl{grid-template-columns:minmax(0,1fr)}.fig{height:150px}.row{grid-template-columns:auto minmax(0,1fr)}.row .st{grid-column:2}.links{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:width .35s ease,x .35s ease}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#beranda"><b>LIB</b> Lab Infrastruktur Bandara</a>
+  <div class="links">
+    <a href="#kalkulator">Kalkulator</a><a href="#pengetahuan">Pengetahuan</a><a href="#data">Data riset</a><a href="#glosarium">Glosarium</a><a href="#k3">K3 airside</a><a href="#tentang">Tentang</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="beranda"><div class="wrap" id="kalkulator">
+  <div class="top">
+    <div>
+      <h1>Ilmu teknik bandar udara, terbuka untuk semua</h1>
+      <p class="lede">Artikel, kalkulator, data riset, dan glosarium dalam bahasa Indonesia untuk mahasiswa, praktisi bandara, dan peneliti. Mulai dari kalkulator koreksi panjang landas pacu di bawah ini.</p>
+    </div>
+    <span class="sign k">KALKULATOR 01 · Panjang landas pacu</span>
+  </div>
+
+  <div class="fig"><svg id="rw" role="img" aria-label="Gambar landas pacu dengan panjang dasar dan tambahan koreksi"></svg></div>
+
+  <div class="calc">
+    <div class="inputs">
+      <div><label for="L0">Panjang landasan referensi pesawat, ARFL (m)</label><input id="L0" type="number" min="500" step="10" value="2200"></div>
+      <div><label for="h">Elevasi bandar udara (m dpl)</label><input id="h" type="number" min="0" step="1" value="15"></div>
+      <div><label for="T">Suhu referensi bandar udara (°C)</label><input id="T" type="number" step="0.1" value="33"></div>
+      <div><label for="g">Kemiringan efektif landasan (%)</label><input id="g" type="number" min="0" step="0.05" value="0.2"></div>
+      <div class="presets">
+        <button type="button" data-p="2200,15,33,0.2">Pesisir panas</button>
+        <button type="button" data-p="2200,1200,27,0.5">Dataran tinggi</button>
+        <button type="button" data-p="2200,0,15,0">Kondisi standar</button>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div style="font-size:14px;color:#c9cac4">Panjang landas pacu terkoreksi</div>
+      <div class="big"><span id="out">0</span><small>m</small></div>
+      <table class="sum"><tbody id="steps"></tbody></table>
+      <div class="warn" id="warn">Koreksi elevasi + suhu melebihi 35%. ICAO menyarankan kajian khusus, bukan koreksi sederhana.</div>
+    </div>
+  </div>
+  <p class="note">Metode koreksi ICAO Aerodrome Design Manual Part 1: elevasi +7% per 300 m; suhu +1% per 1 °C di atas suhu atmosfer standar pada elevasi tersebut (15 − 0,0065·h); kemiringan +10% per 1% untuk lepas landas. Untuk pendidikan dan kajian awal, bukan pengganti perencanaan rinci. Nilai preset hanya contoh.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Satu situs, tiga jalur pembaca</h2>
+  <div class="grid3">
+    <div class="card"><span class="sign">Mahasiswa</span><h3>Belajar dari dasar sampai terapan</h3><ul><li>Materi kuliah TRBU yang dirapikan menjadi artikel</li><li>Kalkulator dengan langkah hitung lengkap</li><li>Contoh soal dan studi kasus bandara Indonesia</li></ul></div>
+    <div class="card"><span class="sign">Praktisi</span><h3>Rujukan cepat di lapangan</h3><ul><li>Ringkasan ketentuan ICAO dan regulasi nasional</li><li>Panduan inspeksi dan pemeliharaan sisi udara</li><li>Materi K3 airside siap pakai untuk briefing</li></ul></div>
+    <div class="card"><span class="sign">Peneliti</span><h3>Data dan metode yang bisa disitasi</h3><ul><li>Dataset terbuka dengan DOI</li><li>Daftar publikasi beserta tautan</li><li>Peluang kolaborasi riset infrastruktur bandara</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="pengetahuan"><div class="wrap split">
+  <div>
+    <span class="sign k" style="color:var(--yel)">PENGETAHUAN</span>
+    <h2 style="margin-top:12px">Artikel penjelas, ditulis untuk dipahami</h2>
+    <p>Setiap artikel menjelaskan satu konsep, memberi contoh hitungan, lalu menautkan ke publikasi dan regulasi yang relevan.</p>
+  </div>
+  <div class="list" id="arts"></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <span class="sign">KALKULATOR</span>
+    <h2 style="margin-top:12px">Alat hitung berikutnya</h2>
+    <p style="color:var(--soft);margin-top:12px">Dibangun bertahap. Semua kalkulator menampilkan langkah hitung dan sumber metodenya.</p>
+  </div>
+  <div class="list" id="tools"></div>
+</div></section>
+
+<section class="band dark" id="data"><div class="wrap">
+  <span class="sign">DATA RISET</span>
+  <h2 style="margin-top:12px">Data riset terbuka yang bisa dipakai dan disitasi</h2>
+  <div class="grid3">
+    <div class="card"><h3>Citra kerusakan landasan</h3><p>Rekaman inspeksi Robot Rabit: retak, lubang, dan kerusakan permukaan yang sudah diberi label. Berguna untuk riset deteksi otomatis berbasis <i>deep learning</i>.</p><span class="sign k">Disiapkan · DOI via Zenodo</span></div>
+    <div class="card"><h3>Karakterisasi endapan karet</h3><p>Data uji limbah <i>rubber deposit</i> dari landas pacu: sifat fisik dan kimia, untuk kajian pemanfaatan ulang dan pemeliharaan.</p><span class="sign k">Disiapkan · DOI via Zenodo</span></div>
+    <div class="card"><h3>Publikasi</h3><p>Daftar artikel jurnal dan prosiding beserta tautan ke Google Scholar, dikelompokkan menurut topik riset.</p><span class="sign k">Disiapkan · daftar publikasi</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="glosarium"><div class="wrap">
+  <div class="top" style="margin-bottom:0">
+    <div><span class="sign">GLOSARIUM</span><h2 style="margin-top:12px">Istilah teknik bandara, Inggris–Indonesia</h2></div>
+  </div>
+  <input id="q" type="search" placeholder="Cari istilah, misalnya threshold atau kekesatan" aria-label="Cari istilah">
+  <div class="gl" id="gl" style="margin-top:16px"></div>
+  <p class="empty" id="none">Istilah belum ada di glosarium.</p>
+</div></section>
+
+<section class="band alt" id="k3"><div class="wrap split">
+  <div>
+    <span class="sign r">K3 AIRSIDE</span>
+    <h2 style="margin-top:12px">Keselamatan kerja di sisi udara</h2>
+    <p>Materi dari kegiatan pengabdian masyarakat dan pengembangan skema sertifikasi Petugas K3, disusun ulang agar bisa dipakai sekolah dan unit kerja.</p>
+  </div>
+  <div class="list">
+    <div class="row"><span class="tag" style="background:var(--red);color:#fff">01</span><div><h3>Identifikasi potensi bahaya</h3><p>Jet blast, FOD, kendaraan GSE, kebisingan, dan cuaca panas di apron.</p></div><span class="st">Modul</span></div>
+    <div class="row"><span class="tag" style="background:var(--red);color:#fff">02</span><div><h3>Alat pelindung diri</h3><p>Pemilihan dan cara pakai APD untuk pekerjaan sisi udara.</p></div><span class="st">Modul</span></div>
+    <div class="row"><span class="tag" style="background:var(--red);color:#fff">03</span><div><h3>Pekerjaan di landasan aktif</h3><p>Koordinasi, NOTAM, dan pengamanan area kerja pemeliharaan.</p></div><span class="st">Modul</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="tentang"><div class="wrap about">
+  <div>
+    <span class="sign k" style="color:var(--yel)">TENTANG</span>
+    <h2 style="margin-top:12px">Dikelola dari ruang kelas dan laboratorium</h2>
+    <p>Lab Infrastruktur Bandara adalah inisiatif kontribusi keilmuan di bidang perencanaan, perkerasan, dan pemeliharaan bandar udara. Semua konten terbuka untuk digunakan dengan menyebutkan sumber.</p>
+  </div>
+  <div class="facts">
+    <div><span>Pengelola</span><span>Viktor Suryan, S.T., M.Sc.</span></div>
+    <div><span>Institusi</span><span>Politeknik Penerbangan Palembang</span></div>
+    <div><span>Program studi</span><span>Teknologi Rekayasa Bandar Udara</span></div>
+    <div><span>Fokus</span><span>Perkerasan, inspeksi landasan, K3 airside</span></div>
+    <div><span>Lisensi konten</span><span>CC BY 4.0</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Lab Infrastruktur Bandara · Palembang</span>
+  <span>Prototipe. Judul artikel dan status konten adalah contoh rencana.</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('id-ID');
+
+const arts=[
+ ['PCR','Dari ACN-PCN ke ACR-PCR','Apa yang berubah dalam pelaporan kekuatan perkerasan, dan dampaknya bagi bandara di Indonesia.','Segera'],
+ ['PCI','Menilai kondisi perkerasan dengan PCI','Jenis kerusakan, cara survei, dan menghitung indeks kondisi perkerasan.','Segera'],
+ ['RUB','Endapan karet di landas pacu','Mengapa terbentuk, pengaruhnya pada kekesatan, dan metode pembersihannya.','Segera'],
+ ['RWY','Menentukan panjang landas pacu','Panjang referensi pesawat dan koreksi lingkungan, dengan contoh hitungan.','Terbit'],
+ ['FOD','FOD dan inspeksi sisi udara','Sumber, risiko, dan prosedur inspeksi rutin landasan.','Segera']
+];
+$('arts').innerHTML=arts.map(a=>`<div class="row"><span class="tag">${esc(a[0])}</span><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div><span class="st">${esc(a[3])}</span></div>`).join('');
+
+const tools=[
+ ['RWY','Koreksi panjang landas pacu','Elevasi, suhu, dan kemiringan.','Tersedia'],
+ ['WND','Wind rose dan usability factor','Analisis arah landasan dari data angin.','Berikutnya'],
+ ['RUB','Jadwal pembersihan endapan karet','Perkiraan frekuensi dari jumlah pendaratan harian.','Berikutnya'],
+ ['ACR','Pemeriksaan ACR terhadap PCR','Kelayakan operasi pesawat pada perkerasan.','Rencana']
+];
+$('tools').innerHTML=tools.map(a=>`<div class="row"><span class="tag">${esc(a[0])}</span><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div><span class="st">${esc(a[3])}</span></div>`).join('');
+
+const terms=[
+ ['Runway','landas pacu','Area persegi panjang di bandar udara yang disiapkan untuk pendaratan dan lepas landas pesawat.'],
+ ['Taxiway','landas hubung','Jalur yang menghubungkan landas pacu dengan apron dan bagian lain bandar udara.'],
+ ['Apron','apron','Area untuk parkir pesawat, naik turun penumpang, bongkar muat, dan pengisian bahan bakar.'],
+ ['Threshold','ambang landasan','Awal bagian landas pacu yang dapat digunakan untuk mendarat.'],
+ ['Displaced threshold','ambang yang digeser','Ambang yang tidak terletak di ujung fisik landas pacu, biasanya karena halangan di jalur pendekatan.'],
+ ['RESA','daerah aman ujung landasan','Area di ujung strip landasan untuk mengurangi risiko kerusakan pesawat yang mendarat kurang atau melewati landasan.'],
+ ['Runway strip','strip landasan','Area yang mencakup landas pacu dan stopway untuk melindungi pesawat yang keluar dari landasan.'],
+ ['Stopway','stopway','Area di ujung landasan tempat pesawat dapat berhenti dengan aman saat lepas landas dibatalkan.'],
+ ['Clearway','clearway','Area bebas halangan di ujung landasan tempat pesawat dapat mencapai ketinggian awal saat lepas landas.'],
+ ['Skid resistance','kekesatan permukaan','Kemampuan permukaan perkerasan menahan selip roda pesawat, terutama saat basah.'],
+ ['Rubber deposit','endapan karet','Lapisan karet ban yang menempel di zona sentuh landas akibat gesekan saat pendaratan; menurunkan kekesatan.'],
+ ['Grooving','pengaluran','Pembuatan alur melintang di permukaan landasan untuk mempercepat aliran air dan mengurangi aquaplaning.'],
+ ['ACR','Aircraft Classification Rating','Angka yang menyatakan efek relatif pesawat terhadap perkerasan pada kategori tanah dasar tertentu.'],
+ ['PCR','Pavement Classification Rating','Angka yang menyatakan daya dukung perkerasan untuk operasi tanpa batasan; pesawat boleh beroperasi bila ACR ≤ PCR.'],
+ ['PCI','Pavement Condition Index','Indeks 0–100 yang menggambarkan kondisi permukaan perkerasan berdasarkan jenis, tingkat, dan luas kerusakan.'],
+ ['ARFL','panjang landasan referensi pesawat','Panjang landasan minimum untuk lepas landas pada berat maksimum, di permukaan laut, atmosfer standar, tanpa angin, dan landasan datar.'],
+ ['Aerodrome reference temperature','suhu referensi bandar udara','Rata-rata bulanan suhu maksimum harian pada bulan terpanas dalam setahun.'],
+ ['FOD','benda asing','Foreign Object Debris: benda apa pun di sisi udara yang dapat merusak pesawat atau melukai orang.']
+];
+const drawGl=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const f=terms.filter(t=>!q||t.join(' ').toLowerCase().includes(q));
+ $('gl').innerHTML=f.map(t=>`<div class="term"><h3>${esc(t[0])} <span>${esc(t[1])}</span></h3><p>${esc(t[2])}</p></div>`).join('');
+ $('none').style.display=f.length?'none':'block';
+};
+$('q').addEventListener('input',drawGl);
+drawGl();
+
+const ids=['L0','h','T','g'];
+let parts=[];
+const calc=()=>{
+ const v=ids.map(i=>parseFloat($(i).value));
+ const [L0,h,T,g]=v.map(x=>isFinite(x)?x:0);
+ const L1=L0*(1+0.07*h/300);
+ const Ts=15-0.0065*h;
+ const L2=L1*(1+0.01*Math.max(0,T-Ts));
+ const L3=L2*(1+0.10*Math.max(0,g));
+ parts=[['Dasar (ARFL)',L0,'b'],['Elevasi',L1-L0,'e'],['Suhu',L2-L1,'t'],['Kemiringan',L3-L2,'s']];
+ $('out').textContent=fmt(L3);
+ $('steps').innerHTML=[
+  ['ARFL',L0],
+  [`+ elevasi (7% × ${fmt(h)}/300)`,L1-L0],
+  [`+ suhu (1% × ${(Math.max(0,T-Ts)).toFixed(1).replace('.',',')} °C di atas ${Ts.toFixed(1).replace('.',',')} °C)`,L2-L1],
+  [`+ kemiringan (10% × ${String(g).replace('.',',')})`,L3-L2]
+ ].map(r=>`<tr><td>${esc(r[0])}</td><td>${fmt(r[1])} m</td></tr>`).join('');
+ $('warn').style.display=(L2/L0-1)>0.35?'block':'none';
+ draw();
+};
+const svg=$('rw');
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const total=parts.reduce((a,p)=>a+p[1],0)||1;
+ const scaleMax=Math.max(total,parts[0][1]*1.25);
+ const pad=12,avail=W-pad*2,rwH=Math.min(70,H*0.42),y=H-rwH-28;
+ const col={b:'#2b2f34',e:'#ffc400',t:'#ff9f1c',s:'#d7262e'};
+ let x=pad,o='';
+ const narrow=W<520;
+ parts.forEach((p,i)=>{
+  const w=avail*p[1]/scaleMax;
+  if(w<=0.5)return;
+  o+=`<rect class="seg" x="${x}" y="${y}" width="${w}" height="${rwH}" fill="${col[p[2]]}"${i?' opacity=".9"':''}/>`;
+  if(i===0){
+   const bars=narrow?4:8,bw=Math.min(6,rwH/12);
+   for(let k=0;k<bars;k++){const yy=y+rwH*0.12+k*(rwH*0.76/(bars-1))-bw/2;o+=`<rect x="${x+8}" y="${yy}" width="${Math.min(36,w*0.08)}" height="${bw}" fill="#f5f5f2"/>`;}
+   for(let cx=x+70;cx<x+w-30;cx+=44)o+=`<rect x="${cx}" y="${y+rwH/2-1.5}" width="24" height="3" fill="#f5f5f2"/>`;
+   if(w>160)o+=`<text x="${x+Math.min(36,w*0.08)+18}" y="${y+rwH/2+8}" fill="#f5f5f2" font-family="Barlow Condensed" font-weight="700" font-size="${Math.min(26,rwH*0.4)}" transform="rotate(0)">09</text>`;
+  }
+  const lbl=narrow&&i?'':p[0];
+  if(w>34&&lbl)o+=`<text x="${x+w/2}" y="${y-10}" text-anchor="middle" fill="#c9cac4" font-family="Barlow" font-size="13">${esc(lbl)}</text>`;
+  if(w>44)o+=`<text x="${x+w/2}" y="${y+rwH+20}" text-anchor="middle" fill="${i?col[p[2]]:'#f5f5f2'}" font-family="Barlow Condensed" font-weight="600" font-size="15">${i?'+':''}${fmt(p[1])} m</text>`;
+  x+=w;
+ });
+ o+=`<line x1="${x}" y1="${y-24}" x2="${x}" y2="${y+rwH+4}" stroke="#ffc400" stroke-width="2" stroke-dasharray="4 3"/>`;
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+ids.forEach(i=>$(i).addEventListener('input',calc));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{b.dataset.p.split(',').forEach((v,k)=>$(ids[k]).value=v);calc();}));
+calc();
+}
+</script>
+</body>
+</html>
