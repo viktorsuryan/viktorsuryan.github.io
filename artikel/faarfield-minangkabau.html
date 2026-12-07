@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perkerasan Runway Minangkabau</title>
+<meta name="description" content="Ringkasan: perencanaan tebal perkerasan runway Bandara Internasional Minangkabau dengan FAARFIELD untuk pesawat rencana B777-300ER.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--ink:light-dark(#15171a,#ecebe6);--soft:light-dark(#55595f,#a6aab0);--line:light-dark(#d6d4cc,#2c3035);--panel:light-dark(#ffffff,#1a1d20);--asph:#17191c;--yel:#ffc400;--red:#d7262e;--wht:#f5f5f2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:40px 0 12px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--asph);color:var(--wht);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;max-width:1240px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
+.brand b{background:var(--yel);color:var(--asph);padding:2px 8px;border-radius:3px}
+.back{margin-left:auto;font:500 17px "Barlow Condensed",sans-serif;text-decoration:none;padding:8px 10px;border-radius:3px;color:#d8d8d2}
+.back:hover,.back:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.hero{background:var(--asph);color:var(--wht)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;max-width:22ch;margin-top:14px}
+.meta{color:#c9cac4;margin-top:14px;font-size:16px;max-width:75ch}
+.sign{display:inline-flex;align-items:center;font:700 15px "Barlow Condensed",sans-serif;padding:3px 9px;border-radius:3px;background:var(--yel);color:var(--asph)}
+.sign.k{background:transparent;color:var(--yel);border:2px solid var(--yel)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:28px}
+.key{background:#202327;border:1px solid #33373c;border-radius:6px;padding:14px 16px}
+.key b{display:block;font:700 clamp(32px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.key span{font-size:14px;color:#c9cac4}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.body>article>p,.body>article li{max-width:70ch}
+aside{position:sticky;top:76px;display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{font-size:15px;color:var(--soft);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:4px;border:2px solid var(--asph);background:var(--yel);color:var(--asph);font:600 16px "Barlow Condensed",sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(.95)}
+.cite{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin:18px 0 8px}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.r .bar{height:22px;background:light-dark(#e6e4dc,#2a2e33);border-radius:3px;overflow:hidden}
+.r .bar i{display:block;height:100%;background:var(--asph);border-right:3px solid var(--yel)}
+.r .bar i.hot{background:var(--red);border-color:var(--red)}
+.r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#ffc400;min-height:44px}
+input[type=number]{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:8em}
+.out{font:700 clamp(30px,4vw,40px)/1.1 "Barlow Condensed",sans-serif}
+.scale{display:grid;grid-template-columns:2fr 3fr 3fr 2fr;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;position:relative}
+.scale div{display:flex;align-items:center;justify-content:center;font:600 14px "Barlow Condensed",sans-serif;color:#fff}
+.pin{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);transform:translateX(-2px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.layers{display:grid;gap:0;max-width:560px}
+.lay{display:grid;grid-template-columns:110px minmax(0,1fr) 5.5em;align-items:center;gap:14px;font-size:15px}
+.lay i{display:block;height:100%;border-bottom:1px solid rgba(0,0,0,.25)}
+.lay b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lay small{display:block;color:var(--soft);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:14px 0}
+.flow div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:4px;padding:10px 12px;font-size:15px}
+.flow b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+footer{background:var(--asph);color:#c9cac4;padding:24px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 5.5em}.r .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><b>LIB</b> Lab Infrastruktur Bandara</a>
+  <a class="back" href="../index.html#publikasi">← Semua publikasi</a>
+</div></nav>
+<header class="hero band"><div class="wrap">
+  <div class="tags"><span class="sign">Jurnal Talenta Sipil</span><span class="sign k">2023</span><span class="sign k">Perkerasan landasan</span></div>
+  <h1>Berapa tebal perkerasan runway Minangkabau untuk Boeing 777 jemaah haji?</h1>
+  <p class="meta">Viktor Suryan, M. Rafli Fazal, Suci Risky Nur Afriyani, Virma Septiani, Anggi Nidya Sari, Siti Fatimah, Linda Winiasri · Jurnal Talenta Sipil, Vol. 6 No. 1 (Februari 2023), hlm. 61–68</p>
+  <div class="keys"><div class="key"><b>141,28 cm</b><span>tebal total perkerasan runway</span></div><div class="key"><b>B777-300ER</b><span>pesawat rencana (penerbangan haji)</span></div><div class="key"><b>20 tahun</b><span>umur rencana perkerasan</span></div><div class="key"><b>CBR 6%</b><span>daya dukung tanah dasar</span></div></div>
+</div></header>
+<main class="band"><div class="wrap body">
+<article>
+
+<h2 style="margin-top:0">Kenapa ini penting</h2>
+<p>Bandara Internasional Minangkabau melayani penerbangan haji sejak 2017, sehingga landasannya harus menahan pesawat berbadan lebar. Jumlah penumpangnya tumbuh rata-rata sekitar 10% per tahun dan sempat turun saat pandemi. Penelitian ini merencanakan tebal perkerasan runway dan taxiway untuk 20 tahun ke depan dengan metode FAA, dihitung memakai software FAARFIELD.</p>
+<h2>Data dan asumsi</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Runway</th><td>2.750 × 45 m, arah 15–33, perkerasan lentur</td></tr>
+<tr><th>Pesawat rencana</th><td>Boeing 777-300ER, MTOW 352.441 kg</td></tr>
+<tr><th>Pesawat campuran</th><td>Airbus A320, dikonversi ke roda pesawat rencana</td></tr>
+<tr><th>Keberangkatan tahunan</th><td>10.244 penerbangan (2021, domestik dan internasional)</td></tr>
+<tr><th>Pertumbuhan lalu lintas</th><td>4% per tahun selama 20 tahun, mengacu pada pertumbuhan penduduk dan PDB per kapita Sumatera Barat</td></tr>
+<tr><th>Tanah dasar</th><td>CBR 6% (rentang 5–8%), diturunkan dari PCN runway 72/F/C/X/T di AIP</td></tr>
+</tbody></table></div>
+<h2>Hasil: susunan lapisan runway</h2>
+<div class="panel"><div class="layers" id="rw"></div></div>
+<p class="note">Ketebalan digambar sebanding; lapisan tipis diberi tinggi minimum agar labelnya terbaca.</p>
+<p>Untuk taxiway, lapis permukaan dibedakan antara daerah kritis (8 cm) dan non-kritis (5 cm). Lapis pondasi atas 39,25 cm dan pondasi bawah 89,24 cm, sehingga tebal totalnya 141,49 cm.</p>
+<h2>Manfaat untuk praktik</h2>
+<p>Hasil ini bisa menjadi pembanding saat bandara mengevaluasi kekuatan perkerasan eksisting atau merencanakan pelapisan ulang untuk pesawat berbadan lebar. Langkah perhitungannya, mulai dari keberangkatan tahunan ekuivalen sampai beban roda, juga bisa dipakai sebagai contoh kasus di mata kuliah perkerasan bandara.</p>
+
+</article>
+<aside>
+  <div class="box"><h3>Baca versi lengkap</h3><p>Halaman ini ringkasan yang ditulis ulang. Angka, tabel, dan pembahasan lengkap ada di artikel aslinya.</p><a class="btn" href="https://doi.org/10.33087/talentasipil.v6i1.163" rel="noopener">Buka di jurnal (DOI)</a></div>
+  <div class="box"><h3>Cara mengutip</h3><p class="cite" id="cite">Suryan, V., Fazal, M. R., Afriyani, S. R. N., Septiani, V., Sari, A. N., Fatimah, S., &amp; Winiasri, L. (2023). Aplikasi perencanaan perkerasan runway menggunakan software FAARFIELD. Jurnal Talenta Sipil, 6(1), 61–68. https://doi.org/10.33087/talentasipil.v6i1.163</p><button class="btn o" type="button" id="cp">Salin kutipan</button></div>
+</aside>
+</div></main>
+<footer>Lab Infrastruktur Bandara · Ringkasan berlisensi CC BY 4.0; hak cipta artikel asli mengikuti ketentuan jurnal.</footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cite').textContent);b.textContent='Tersalin';}catch(e){b.textContent='Pilih teks lalu salin';}setTimeout(()=>b.textContent='Salin kutipan',2000);});
+
+const COL={s:'#2b2f34',b:'#6b6f75',sb:'#c9a86a'};
+const layers=(id,rows,scale)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="lay" style="height:${Math.max(46,r[2]*scale)}px"><i style="background:${COL[r[3]]}"></i><span>${r[0]}<small>${r[1]}</small></span><b>${r[2].toLocaleString('id-ID')} cm</b></div>`).join('')+`<div class="lay" style="height:30px;border-top:2px solid var(--ink)"><span style="font-size:13px;color:var(--soft)">tanah dasar</span><span><b style="text-align:left">Total</b></span><b>${rows.reduce((a,r)=>a+r[2],0).toLocaleString('id-ID',{maximumFractionDigits:2})} cm</b></div>`;};
+
+layers('rw',[['Surface course','aspal hotmix',15,'s'],['Base course','AC-BC',36.93,'b'],['Subbase course','agregat alam',89.34,'sb']],2.7);
+
+}
+</script>
+</body>
+</html>

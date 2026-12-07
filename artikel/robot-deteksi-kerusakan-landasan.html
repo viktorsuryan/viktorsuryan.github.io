@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Deteksi Kerusakan Landasan</title>
+<meta name="description" content="Ringkasan: rancangan robot pendeteksi kerusakan landas pacu berbasis jaringan saraf tiruan sebagai media pembelajaran berbasis proyek.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--ink:light-dark(#15171a,#ecebe6);--soft:light-dark(#55595f,#a6aab0);--line:light-dark(#d6d4cc,#2c3035);--panel:light-dark(#ffffff,#1a1d20);--asph:#17191c;--yel:#ffc400;--red:#d7262e;--wht:#f5f5f2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:40px 0 12px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--asph);color:var(--wht);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;max-width:1240px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
+.brand b{background:var(--yel);color:var(--asph);padding:2px 8px;border-radius:3px}
+.back{margin-left:auto;font:500 17px "Barlow Condensed",sans-serif;text-decoration:none;padding:8px 10px;border-radius:3px;color:#d8d8d2}
+.back:hover,.back:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.hero{background:var(--asph);color:var(--wht)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;max-width:22ch;margin-top:14px}
+.meta{color:#c9cac4;margin-top:14px;font-size:16px;max-width:75ch}
+.sign{display:inline-flex;align-items:center;font:700 15px "Barlow Condensed",sans-serif;padding:3px 9px;border-radius:3px;background:var(--yel);color:var(--asph)}
+.sign.k{background:transparent;color:var(--yel);border:2px solid var(--yel)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:28px}
+.key{background:#202327;border:1px solid #33373c;border-radius:6px;padding:14px 16px}
+.key b{display:block;font:700 clamp(32px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.key span{font-size:14px;color:#c9cac4}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.body>article>p,.body>article li{max-width:70ch}
+aside{position:sticky;top:76px;display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{font-size:15px;color:var(--soft);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:4px;border:2px solid var(--asph);background:var(--yel);color:var(--asph);font:600 16px "Barlow Condensed",sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(.95)}
+.cite{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin:18px 0 8px}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.r .bar{height:22px;background:light-dark(#e6e4dc,#2a2e33);border-radius:3px;overflow:hidden}
+.r .bar i{display:block;height:100%;background:var(--asph);border-right:3px solid var(--yel)}
+.r .bar i.hot{background:var(--red);border-color:var(--red)}
+.r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#ffc400;min-height:44px}
+input[type=number]{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:8em}
+.out{font:700 clamp(30px,4vw,40px)/1.1 "Barlow Condensed",sans-serif}
+.scale{display:grid;grid-template-columns:2fr 3fr 3fr 2fr;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;position:relative}
+.scale div{display:flex;align-items:center;justify-content:center;font:600 14px "Barlow Condensed",sans-serif;color:#fff}
+.pin{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);transform:translateX(-2px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.layers{display:grid;gap:0;max-width:560px}
+.lay{display:grid;grid-template-columns:110px minmax(0,1fr) 5.5em;align-items:center;gap:14px;font-size:15px}
+.lay i{display:block;height:100%;border-bottom:1px solid rgba(0,0,0,.25)}
+.lay b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lay small{display:block;color:var(--soft);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:14px 0}
+.flow div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:4px;padding:10px 12px;font-size:15px}
+.flow b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+footer{background:var(--asph);color:#c9cac4;padding:24px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 5.5em}.r .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><b>LIB</b> Lab Infrastruktur Bandara</a>
+  <a class="back" href="../index.html#publikasi">← Semua publikasi</a>
+</div></nav>
+<header class="hero band"><div class="wrap">
+  <div class="tags"><span class="sign">JMKSP</span><span class="sign k">2023</span><span class="sign k">Inspeksi &amp; pendidikan</span></div>
+  <h1>Robot inspeksi landas pacu yang sekaligus menjadi media belajar taruna</h1>
+  <p class="meta">Viktor Suryan, Direstu Amalia, Virma Septiani, Sukahir, Meta Amalia N., Putu Wisnu Ardia Chandra · JMKSP (Jurnal Manajemen, Kepemimpinan, dan Supervisi Pendidikan), Vol. 8 No. 1 (2023), hlm. 642–650</p>
+  <div class="keys"><div class="key"><b>5 m</b><span>jarak antar pengambilan citra</span></div><div class="key"><b>2 mode</b><span>semi-otomatis dan manual</span></div><div class="key"><b>20 menit</b><span>waktu tersedia untuk inspeksi rutin</span></div><div class="key"><b>3</b><span>mata kuliah TRBU yang didukung</span></div></div>
+</div></header>
+<main class="band"><div class="wrap body">
+<article>
+
+<h2 style="margin-top:0">Kenapa ini penting</h2>
+<p>Kerusakan landas pacu bisa memicu kecelakaan pesawat, dan inspeksi manual rentan terhadap kesalahan manusia. Di sisi lain, taruna Teknologi Rekayasa Bandar Udara perlu memahami jenis kerusakan perkerasan dan cara inspeksinya, dan pemahaman itu paling mudah didapat lewat praktik langsung. Penelitian ini merancang alat pendeteksi kerusakan landasan berbasis jaringan saraf tiruan yang berfungsi ganda: alat bantu inspeksi dan media pembelajaran berbasis proyek (<i>project-based learning</i>).</p>
+<h2>Metode</h2>
+<p>Penelitian dan pengembangan (R&amp;D) dengan kerangka ADDIE (analisis, desain, pengembangan, implementasi, evaluasi). Artikel ini mencakup tahap analisis dan desain. Kebutuhan digali melalui observasi dan wawancara dengan praktisi Angkasa Pura II di Bandara Sultan Mahmud Badaruddin II Palembang, serta wawancara dengan taruna sebagai pengguna akhir.</p>
+<h2>Temuan dari lapangan</h2>
+<ul>
+<li>Inspeksi rutin dilakukan dua kali sehari, pagi dan sore, untuk memeriksa FOD dan retakan, dengan waktu sekitar 20 menit. Peralatannya kebanyakan untuk membersihkan FOD, seperti sapu dan sekop.</li>
+<li>Pemeliharaan mengacu pada KP 94 Tahun 2015. Laporan inspeksi direkap harian, bulanan, dan tahunan, termasuk laporan PCI landasan.</li>
+<li>Taruna menilai alat berbasis jaringan saraf tiruan membuat materi perkerasan dan pemeliharaan lebih menarik, cepat dipahami, dan mendorong eksperimen.</li>
+</ul>
+<h2>Cara kerja robot</h2>
+<div class="flow">
+<div><b>1. Nyalakan &amp; kalibrasi</b>Pilih mode di panel kontrol belakang robot.</div>
+<div><b>2. Jelajah landasan</b>Semi-otomatis menuju ujung landasan, atau dikendalikan dengan radio control.</div>
+<div><b>3. Ambil citra</b>Kamera merekam citra permukaan setiap 5 meter, disimpan di mini-PC.</div>
+<div><b>4. Kembali</b>Mode semi-otomatis kembali sendiri melalui rute yang sama.</div>
+<div><b>5. Analisis</b>Taruna mengunduh dataset dan mengidentifikasi retak dengan jaringan saraf tiruan.</div>
+</div>
+<h2>Coba sendiri: berapa citra yang terkumpul?</h2>
+<div class="panel">
+  <div style="display:flex;gap:18px;flex-wrap:wrap">
+    <div><label for="len">Panjang landasan (m)</label><input type="number" id="len" value="3000" min="100" step="50"></div>
+    <div><label for="lane">Jumlah lintasan memanjang</label><input type="number" id="lane" value="3" min="1" step="1"></div>
+  </div>
+  <p class="out" style="margin-top:14px"><span id="img">0</span> <span style="font-size:.5em;font-weight:500">citra per inspeksi</span></p>
+  <p class="note" style="margin:0">Satu citra setiap 5 meter, sesuai rancangan robot. Jumlah lintasan adalah contoh untuk menutup lebar landasan. Tiap lintasan juga dihitung untuk perjalanan pergi saja.</p>
+</div>
+<h2>Manfaat untuk pembelajaran</h2>
+<p>Robot ini mendukung tiga mata kuliah: Konstruksi Perkerasan, Teknik Pemeliharaan, serta Operasi dan Pemeliharaan Fasilitas Teknik Bandar Udara. Lewat proyek ini taruna berlatih merancang, merakit, dan menguji perangkat, mengumpulkan dataset kerusakan, lalu mempresentasikan dan mengevaluasi hasilnya. Tahap pengembangan dan uji coba lapangan menjadi kelanjutan penelitian.</p>
+
+</article>
+<aside>
+  <div class="box"><h3>Baca versi lengkap</h3><p>Halaman ini ringkasan yang ditulis ulang. Angka, tabel, dan pembahasan lengkap ada di artikel aslinya.</p><a class="btn" href="https://scholar.google.com/scholar?q=%22Airport%20Runway%20Defect%20Detection%20Device%3A%20A%20Project-Based%20Learning%20Media%22" rel="noopener">Cari di Google Scholar</a></div>
+  <div class="box"><h3>Cara mengutip</h3><p class="cite" id="cite">Suryan, V., Amalia, D., Septiani, V., Sukahir, Amalia N., M., &amp; Chandra, P. W. A. (2023). Airport runway defect detection device: A project-based learning media. JMKSP (Jurnal Manajemen, Kepemimpinan, dan Supervisi Pendidikan), 8(1), 642–650.</p><button class="btn o" type="button" id="cp">Salin kutipan</button></div>
+</aside>
+</div></main>
+<footer>Lab Infrastruktur Bandara · Ringkasan berlisensi CC BY 4.0; hak cipta artikel asli mengikuti ketentuan jurnal.</footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cite').textContent);b.textContent='Tersalin';}catch(e){b.textContent='Pilih teks lalu salin';}setTimeout(()=>b.textContent='Salin kutipan',2000);});
+
+const L=document.getElementById('len'),N=document.getElementById('lane'),O=document.getElementById('img');
+const up=()=>{const l=Math.max(0,parseFloat(L.value)||0),n=Math.max(1,Math.round(parseFloat(N.value)||1));O.textContent=((Math.floor(l/5)+1)*n).toLocaleString('id-ID');};
+[L,N].forEach(e=>e.addEventListener('input',up));up();
+
+}
+</script>
+</body>
+</html>
