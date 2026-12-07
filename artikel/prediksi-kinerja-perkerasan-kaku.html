@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediksi Kinerja Perkerasan Kaku</title>
+<meta name="description" content="Ringkasan: model jaringan saraf NARX untuk memprediksi indeks kerusakan perkerasan kaku landas pacu.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--ink:light-dark(#15171a,#ecebe6);--soft:light-dark(#55595f,#a6aab0);--line:light-dark(#d6d4cc,#2c3035);--panel:light-dark(#ffffff,#1a1d20);--asph:#17191c;--yel:#ffc400;--red:#d7262e;--wht:#f5f5f2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:40px 0 12px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--asph);color:var(--wht);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;max-width:1240px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
+.brand b{background:var(--yel);color:var(--asph);padding:2px 8px;border-radius:3px}
+.back{margin-left:auto;font:500 17px "Barlow Condensed",sans-serif;text-decoration:none;padding:8px 10px;border-radius:3px;color:#d8d8d2}
+.back:hover,.back:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.hero{background:var(--asph);color:var(--wht)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;max-width:22ch;margin-top:14px}
+.meta{color:#c9cac4;margin-top:14px;font-size:16px;max-width:75ch}
+.sign{display:inline-flex;align-items:center;font:700 15px "Barlow Condensed",sans-serif;padding:3px 9px;border-radius:3px;background:var(--yel);color:var(--asph)}
+.sign.k{background:transparent;color:var(--yel);border:2px solid var(--yel)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:28px}
+.key{background:#202327;border:1px solid #33373c;border-radius:6px;padding:14px 16px}
+.key b{display:block;font:700 clamp(32px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.key span{font-size:14px;color:#c9cac4}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.body>article>p,.body>article li{max-width:70ch}
+aside{position:sticky;top:76px;display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{font-size:15px;color:var(--soft);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:4px;border:2px solid var(--asph);background:var(--yel);color:var(--asph);font:600 16px "Barlow Condensed",sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(.95)}
+.cite{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin:18px 0 8px}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.r .bar{height:22px;background:light-dark(#e6e4dc,#2a2e33);border-radius:3px;overflow:hidden}
+.r .bar i{display:block;height:100%;background:var(--asph);border-right:3px solid var(--yel)}
+.r .bar i.hot{background:var(--red);border-color:var(--red)}
+.r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#ffc400;min-height:44px}
+input[type=number]{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:8em}
+.out{font:700 clamp(30px,4vw,40px)/1.1 "Barlow Condensed",sans-serif}
+.scale{display:grid;grid-template-columns:2fr 3fr 3fr 2fr;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;position:relative}
+.scale div{display:flex;align-items:center;justify-content:center;font:600 14px "Barlow Condensed",sans-serif;color:#fff}
+.pin{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);transform:translateX(-2px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+footer{background:var(--asph);color:#c9cac4;padding:24px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 5.5em}.r .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><b>LIB</b> Lab Infrastruktur Bandara</a>
+  <a class="back" href="../index.html#publikasi">← Semua publikasi</a>
+</div></nav>
+<header class="hero band"><div class="wrap">
+  <div class="tags"><span class="sign">IRJAES</span><span class="sign k">2022</span><span class="sign k">Perkerasan landasan</span></div>
+  <h1>Memprediksi kerusakan perkerasan kaku landas pacu dengan jaringan saraf tiruan</h1>
+  <p class="meta">Virma Septiani, Viktor Suryan, Direstu Amalia, Catra Indra Cahyadi, Yudhistira Agung Mahendra · International Research Journal of Advanced Engineering and Science, Vol. 7 Issue 3 (2022), hlm. 56–60</p>
+  <div class="keys"><div class="key"><b>0,91</b><span>korelasi prediksi vs data asli</span></div><div class="key"><b>0,035</b><span>RMSE prediksi indeks kerusakan</span></div><div class="key"><b>7</b><span>variabel masukan, dari defleksi HWD sampai lalu lintas</span></div><div class="key"><b>1 bulan</b><span>jeda pengaruh terkuat lalu lintas dan suhu</span></div></div>
+</div></header>
+<main class="band"><div class="wrap body">
+<article>
+
+<h2 style="margin-top:0">Kenapa ini penting</h2>
+<p>Kerusakan landas pacu berisiko terhadap keselamatan pendaratan dan lepas landas. Pengelola bandara perlu tahu kapan perkerasan mulai memburuk supaya perbaikan bisa direncanakan sebelum kondisinya kritis, bukan setelahnya. Penelitian ini membangun model untuk memprediksi kinerja perkerasan kaku (beton) landas pacu.</p>
+<h2>Data dan metode</h2>
+<p>Data berasal dari uji Heavy Weight Deflectometer (HWD) tahun 2019 di Bandara Internasional Soekarno-Hatta. Kinerja perkerasan dinyatakan sebagai <b>indeks kerusakan Δ</b> bernilai 0 sampai 1. Indeks dihitung dari perbandingan defleksi maksimum di tepi dan di tengah pelat, mengikuti pendekatan FAA AC 150/5320-6G. Nilai 0 berarti kondisi baik, 1 berarti berbahaya.</p>
+<p>Modelnya jaringan saraf tiruan jenis NARX (Nonlinear Autoregressive with Exogenous Input), yang cocok untuk data berurutan waktu. Tujuh masukan dipakai: defleksi tengah pelat, defleksi tepi pelat, suhu, kelembapan, tebal perkerasan, umur layan, dan lalu lintas udara. Jaringan memakai 15 neuron tersembunyi dan memori 2 bulan, dilatih dengan algoritma Levenberg-Marquardt. Sebanyak 70% data dipakai untuk pelatihan dan 30% untuk validasi dan pengujian.</p>
+<h2>Temuan utama</h2>
+<ul>
+<li><b>Prediksi akurat:</b> korelasi dengan data asli r = 0,91 dan RMSE 0,035 untuk prediksi satu bulan ke depan.</li>
+<li><b>Lalu lintas udara sebulan sebelumnya</b> adalah faktor paling berpengaruh (bobot 2,128), disusul <b>suhu sebulan sebelumnya</b> (1,974), lalu kondisi perkerasan saat ini (1,547).</li>
+<li>Kinerja perkerasan menurun secara tidak linear, sehingga metode yang mampu menangkap pola tak linear seperti NARX lebih tepat dibanding regresi sederhana.</li>
+</ul>
+<h2>Coba sendiri: baca nilai indeks kerusakan</h2>
+<div class="panel">
+  <label for="d">Indeks kerusakan Δ</label>
+  <input type="range" id="d" min="0" max="1" step="0.01" value="0.47">
+  <div class="scale" aria-hidden="true">
+    <div style="background:#2e7d4f">Sangat baik</div><div style="background:#6b8f2a">Baik</div><div style="background:#d98a00">Buruk</div><div style="background:#d7262e">Berbahaya</div>
+    <span class="pin" id="pin"></span>
+  </div>
+  <p class="out"><span id="dv"></span> · <span id="cat"></span></p>
+  <p style="margin:0">Tindakan yang disarankan: <b id="act"></b></p>
+  <p class="note" style="margin-bottom:0">Nilai awal 0,47 adalah contoh dari tabel data artikel.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Rentang Δ</th><th>Kondisi</th><th>Saran pemeliharaan</th></tr></thead>
+<tbody><tr><td>0 – 0,2</td><td>Sangat baik</td><td>Inspeksi dan perbaikan rutin</td></tr><tr><td>0,2 – 0,5</td><td>Baik</td><td>Perbaikan preventif</td></tr><tr><td>0,5 – 0,8</td><td>Buruk</td><td>Perbaikan besar</td></tr><tr><td>0,8 – 1</td><td>Berbahaya</td><td>Rehabilitasi atau rekonstruksi</td></tr></tbody>
+</table></div>
+<h2>Manfaat untuk praktik</h2>
+<p>Model ini bisa membantu pengelola bandara memutuskan waktu dan jenis pemeliharaan landas pacu berdasarkan data HWD yang sudah rutin dikumpulkan. Faktor lain yang memengaruhi kerusakan perkerasan masih perlu diteliti lebih lanjut, dan model perlu diuji di bandara lain.</p>
+
+</article>
+<aside>
+  <div class="box"><h3>Baca versi lengkap</h3><p>Halaman ini ringkasan yang ditulis ulang. Angka, tabel, dan pembahasan lengkap ada di artikel aslinya.</p><a class="btn" href="https://scholar.google.com/scholar?q=%22Prediction%20Model%20of%20Rigid%20Runway%20Pavement%20Performance%20Using%20Nonlinear%20Autoregressive%20with%20Exogenous%20Input%20Neural%20Network%22" rel="noopener">Cari di Google Scholar</a></div>
+  <div class="box"><h3>Cara mengutip</h3><p class="cite" id="cite">Septiani, V., Suryan, V., Amalia, D., Cahyadi, C. I., &amp; Mahendra, Y. A. (2022). Prediction model of rigid runway pavement performance using nonlinear autoregressive with exogenous input neural network. International Research Journal of Advanced Engineering and Science, 7(3), 56–60.</p><button class="btn o" type="button" id="cp">Salin kutipan</button></div>
+</aside>
+</div></main>
+<footer>Lab Infrastruktur Bandara · Ringkasan berlisensi CC BY 4.0; hak cipta artikel asli mengikuti ketentuan jurnal.</footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cite').textContent);b.textContent='Tersalin';}catch(e){b.textContent='Pilih teks lalu salin';}setTimeout(()=>b.textContent='Salin kutipan',2000);});
+
+const d=document.getElementById('d');
+const C=[[0.2,'Sangat baik','inspeksi dan perbaikan rutin'],[0.5,'Baik','perbaikan preventif'],[0.8,'Buruk','perbaikan besar'],[1.01,'Berbahaya','rehabilitasi atau rekonstruksi']];
+const up=()=>{const v=parseFloat(d.value);const c=C.find(x=>v<x[0]);document.getElementById('dv').textContent=v.toFixed(2).replace('.',',');document.getElementById('cat').textContent=c[1];document.getElementById('act').textContent=c[2];document.getElementById('pin').style.left=(v*100)+'%';};
+d.addEventListener('input',up);up();
+
+}
+</script>
+</body>
+</html>
