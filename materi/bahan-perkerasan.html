@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenis dan Bahan Perkerasan</title>
+<meta name="description" content="Modul interaktif Konstruksi Perkerasan pertemuan 2: jenis perkerasan, lapisan dan bahan, distribusi beban, serta perbandingan perkerasan kaku dan lentur.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-learning module for cadets and anyone studying airport pavements
+   IDEA a cutaway core sample of a runway: layers you can touch, load you can apply
+   PICTURE clickable layer sections for flexible vs rigid; load-spread diagram beside it
+   COLOUR asphalt #17191c, sign yellow #ffc400, red for load and stress, earth tones for layers
+   TYPE Barlow Condensed + Barlow (same as the site)
+   LAYOUT section links; each section text beside its interactive; phone stacks title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--ink:light-dark(#15171a,#ecebe6);--soft:light-dark(#55595f,#a6aab0);--line:light-dark(#d6d4cc,#2c3035);--panel:light-dark(#ffffff,#1a1d20);--asph:#17191c;--yel:#ffc400;--red:#d7262e;--wht:#f5f5f2;--ok:#2e7d4f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:12px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,60px);padding-inline:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:6;background:var(--asph);color:var(--wht);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;max-width:1240px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
+.brand b{background:var(--yel);color:var(--asph);padding:2px 8px;border-radius:3px}
+.back{margin-left:auto;font:500 17px "Barlow Condensed",sans-serif;text-decoration:none;padding:8px 10px;border-radius:3px;color:#d8d8d2}
+.back:hover,.back:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.toc{position:sticky;top:56px;z-index:5;background:light-dark(#e9e7e0,#1a1d20);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;max-width:1240px}
+.toc a{flex:none;text-decoration:none;font:500 16px "Barlow Condensed",sans-serif;padding:12px 10px}
+.toc a:hover,.toc a:focus-visible{background:var(--yel);color:var(--asph);outline:none}
+.hero{background:var(--asph);color:var(--wht)}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:700;max-width:18ch;margin-top:14px}
+.lede{color:#c9cac4;max-width:64ch;margin-top:14px}
+.sign{display:inline-flex;align-items:center;font:700 15px "Barlow Condensed",sans-serif;padding:3px 9px;border-radius:3px;background:var(--yel);color:var(--asph)}
+.sign.k{background:transparent;color:var(--yel);border:2px solid var(--yel)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.goal{background:#202327;border:1px solid #33373c;border-radius:6px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.goal b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yel);color:var(--asph);display:grid;place-items:center;font:700 18px "Barlow Condensed",sans-serif}
+.goal span{color:#dcdcd6}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.two>div:first-child>p{max-width:62ch}
+.alt{background:light-dark(#e9e7e0,#181a1d)}
+.def{font-size:clamp(20px,2.2vw,24px);line-height:1.45;border-left:5px solid var(--yel);padding:4px 0 4px 18px;max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.seg{display:inline-flex;border:2px solid var(--asph);border-radius:5px;overflow:hidden;margin-bottom:14px}
+:root[data-theme=dark] .seg{border-color:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg{border-color:var(--yel)}}
+.seg button{border:0;background:transparent;min-height:44px;padding:8px 16px;font:600 17px "Barlow Condensed",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--yel);color:var(--asph)}
+.core{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;align-items:start}
+.layers{display:grid;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.layer{border:0;cursor:pointer;text-align:left;padding:8px 10px;font:600 15px "Barlow Condensed",sans-serif;color:#fff;position:relative;outline-offset:-3px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.layer[aria-pressed=true]{outline:4px solid var(--yel)}
+.layer:focus-visible{outline:4px solid var(--yel)}
+.l-asp{background:radial-gradient(#4a4e54 1.2px,transparent 1.6px) 0 0/7px 7px,#24272b}
+.l-base{background:radial-gradient(circle,#9aa0a6 3px,transparent 3.5px) 0 0/16px 14px,radial-gradient(circle,#7d8288 2px,transparent 2.5px) 8px 7px/16px 14px,#5b6066}
+.l-sub{background:radial-gradient(circle,#a88b55 2px,transparent 2.5px) 0 0/10px 10px,#c9a86a;color:#1d1a14;text-shadow:none}
+.l-sg{background:repeating-linear-gradient(135deg,#7a5434 0 6px,#6a482c 6px 12px)}
+.l-pcc{background:linear-gradient(#cfd2d4,#b9bdc0);color:#15171a;text-shadow:none}
+.l-pcc::after{content:"";position:absolute;left:8%;right:8%;bottom:30%;border-top:3px dashed #6b6f75}
+.info h3{margin-bottom:6px}
+.info .mat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.info .mat span{font-size:14px;padding:3px 9px;border-radius:20px;background:light-dark(#efede6,#262a2e);border:1px solid var(--line)}
+.info p{color:var(--soft);font-size:16px;margin:0}
+.hint{font-size:14px;color:var(--soft);margin-top:12px}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--asph);background:var(--yel);color:var(--asph);font:600 17px "Barlow Condensed",sans-serif;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.legend div{font-size:15px;color:var(--soft)}
+.legend b{display:block;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.prio{display:grid;gap:8px}
+.prio label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:5px;cursor:pointer;font-size:16px}
+.prio input{width:20px;height:20px;accent-color:#ffc400;flex:none}
+.meter{display:grid;gap:10px;margin-top:4px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center}
+.mrow .bar{height:28px;background:light-dark(#e6e4dc,#2a2e33);border-radius:4px;overflow:hidden}
+.mrow .bar i{display:block;height:100%;width:0;transition:width .3s}
+.mrow b{text-align:right;font:700 22px "Barlow Condensed",sans-serif}
+.verdict{font:700 clamp(24px,3vw,30px)/1.15 "Barlow Condensed",sans-serif;margin:14px 0 6px}
+.why{font-size:15px;color:var(--soft);margin:0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+td:first-child{font-weight:600;white-space:nowrap}
+.tw{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 14px;overflow-x:auto}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:14px}
+.q h3{font-family:Barlow,sans-serif;font-size:18px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:8px 12px;border-radius:5px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.opts button:disabled{cursor:default}
+.fb{margin:10px 0 0;font-size:15px;color:var(--soft);display:none}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.score b{font:700 30px "Barlow Condensed",sans-serif}
+.plan svg{width:100%;height:auto;display:block}
+.plan .area{cursor:pointer}
+.plan .area:hover rect,.plan .area:focus rect{stroke:var(--yel);stroke-width:4}
+.plan .area:focus{outline:none}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:14px}
+summary{cursor:pointer;font:600 18px "Barlow Condensed",sans-serif;min-height:32px}
+.dark{background:var(--asph);color:var(--wht)}
+.dark p{color:#c9cac4}
+.task{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.task div{background:#202327;border:1px solid #33373c;border-radius:6px;padding:14px}
+.task b{display:block;color:var(--yel);font:700 18px "Barlow Condensed",sans-serif}
+footer{background:var(--asph);color:#c9cac4;padding:24px max(5vw,16px);font-size:14px;border-top:1px solid #2c3035}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.goals,.task{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.core{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr)}.fig{height:240px}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}}
+@media(prefers-reduced-motion:no-preference){.wheel{transition:transform .5s ease}.press{transition:opacity .5s ease .2s}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><b>LIB</b> Lab Infrastruktur Bandara</a>
+  <a class="back" href="../index.html#pengetahuan">← Pengetahuan</a>
+</div></nav>
+<div class="toc"><div class="wrap">
+  <a href="#definisi">Definisi</a><a href="#lapisan">Lapisan &amp; bahan</a><a href="#beban">Distribusi beban</a><a href="#pilih">Kaku atau lentur?</a><a href="#tabel">Perbandingan</a><a href="#bandara">Di bandara</a><a href="#kuis">Kuis</a>
+</div></div>
+
+<header class="hero band"><div class="wrap">
+  <div class="tags"><span class="sign">Konstruksi Perkerasan</span><span class="sign k">Pertemuan 2</span><span class="sign k">± 30 menit</span></div>
+  <h1>Jenis dan bahan perkerasan: lentur atau kaku?</h1>
+  <p class="lede">Modul ini membahas apa itu perkerasan, lapisan dan bahan penyusunnya, cara beban pesawat diteruskan ke tanah, dan kapan perkerasan kaku lebih tepat dipakai daripada perkerasan lentur.</p>
+  <div class="goals">
+    <div class="goal"><b>1</b><span>Mengenali bahan pembentuk perkerasan lentur dan kaku</span></div>
+    <div class="goal"><b>2</b><span>Menjelaskan distribusi pembebanan pada kedua jenis perkerasan</span></div>
+    <div class="goal"><b>3</b><span>Membandingkan kelebihan dan kekurangan perkerasan kaku dan lentur</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="definisi"><div class="wrap two">
+  <div>
+    <h2>Apa itu perkerasan?</h2>
+    <p class="def">Perkerasan adalah struktur yang terdiri dari satu atau beberapa lapisan material yang telah diproses untuk dapat mendukung beban yang bekerja di atasnya.</p>
+  </div>
+  <div class="legend" style="margin-top:0">
+    <div class="panel"><b>Perkerasan lentur (flexible)</b>Menyebarkan beban dari lapis permukaan ke tanah dasar melalui lapis pondasi atas (base) dan pondasi bawah (subbase). Stabilitasnya bergantung pada saling kunci (interlocking) antarmaterial, gesekan antarpartikel, dan kohesi.</div>
+    <div class="panel"><b>Perkerasan kaku (rigid)</b>Menyebarkan beban dari pelat beton ke tanah dasar melalui lapis pondasi bawah (subbase). Stabilitasnya bergantung pada kesatuan (komposit) material yang diikat semen secara masif.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="lapisan"><div class="wrap two">
+  <div>
+    <h2>Bongkar lapisannya</h2>
+    <p>Pilih jenis perkerasan, lalu klik tiap lapisan untuk melihat fungsi dan bahan penyusunnya.</p>
+    <p>Perhatikan perbedaannya. Perkerasan lentur punya tiga lapisan di atas tanah dasar. Perkerasan kaku bertumpu pada satu pelat beton yang kuat di atas lapis pondasi bawah.</p>
+  </div>
+  <div class="panel">
+    <div class="seg" role="group" aria-label="Jenis perkerasan">
+      <button type="button" data-t="f" aria-pressed="true">Lentur</button>
+      <button type="button" data-t="r" aria-pressed="false">Kaku</button>
+    </div>
+    <div class="core">
+      <div class="layers" id="layers"></div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+    <p class="hint">Diagram tidak berskala. Tebal tiap lapisan sebenarnya ditentukan lewat perhitungan perencanaan.</p>
+  </div>
+</div></section>
+
+<section class="band" id="beban"><div class="wrap two">
+  <div>
+    <h2>Ke mana beban roda pergi?</h2>
+    <p>Tekan <b>Beri beban</b> dan bandingkan tekanan yang sampai ke tanah dasar.</p>
+    <div class="legend">
+      <div><b>Perkerasan kaku</b>Seluruh luas pelat beton ikut menanggung beban, lalu meneruskannya secara merata ke lapisan bawah dan tanah dasar.</div>
+      <div><b>Perkerasan lentur</b>Beban diteruskan berjenjang melalui tiga lapisan hingga ke tanah dasar, sesuai daya dukung tiap lapisan. Tekanan di tanah dasar lebih terpusat di bawah roda.</div>
+    </div>
+    <p style="margin-top:16px"><button class="btn" type="button" id="load">Beri beban</button></p>
+  </div>
+  <div class="panel"><div class="fig" id="figwrap"><svg id="fig" role="img" aria-label="Perbandingan penyebaran beban roda pada perkerasan kaku dan lentur"></svg></div>
+  <p class="hint" style="margin:6px 0 0">Ilustrasi kualitatif: warna merah menunjukkan tekanan yang sampai ke tanah dasar.</p></div>
+</div></section>
+
+<section class="band alt" id="pilih"><div class="wrap two">
+  <div>
+    <h2>Kaku atau lentur? Uji pilihanmu</h2>
+    <p>Centang kondisi proyek yang paling penting. Alat ini menghitung jenis perkerasan mana yang lebih unggul berdasarkan tabel perbandingan di bawah.</p>
+    <div class="prio" id="prio"></div>
+  </div>
+  <div class="panel" aria-live="polite">
+    <div class="meter">
+      <div class="mrow"><span>Kaku</span><div class="bar"><i id="mk" style="background:#9aa0a6"></i></div><b id="nk">0</b></div>
+      <div class="mrow"><span>Lentur</span><div class="bar"><i id="ml" style="background:#24272b;border-right:3px solid var(--yel)"></i></div><b id="nl">0</b></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <ul class="why" id="why"></ul>
+    <p class="hint">Alat bantu diskusi, bukan keputusan desain. Pemilihan jenis perkerasan di proyek nyata juga mempertimbangkan pesawat rencana, data tanah, biaya siklus hidup, dan regulasi.</p>
+  </div>
+</div></section>
+
+<section class="band" id="tabel"><div class="wrap">
+  <h2>Perkerasan kaku vs lentur: sembilan parameter</h2>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Parameter</th><th>Perkerasan kaku</th><th>Perkerasan lentur</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band alt" id="bandara"><div class="wrap two">
+  <div>
+    <h2>Diskusi: perkerasan di bandara</h2>
+    <p>Bentuk kelompok 2–3 orang. Tentukan bagian bandara mana saja yang memakai perkerasan, lalu gambarkan susunan lapisannya.</p>
+    <p>Setelah diskusi, klik tiap area pada denah untuk membandingkan jawaban kelompokmu.</p>
+    <div class="panel info" id="ainfo" aria-live="polite"><h3>Klik salah satu area</h3><p>Denah bandara di samping adalah contoh sederhana.</p></div>
+  </div>
+  <div class="panel plan">
+    <svg viewBox="0 0 600 420" role="img" aria-label="Denah sederhana bandara">
+      <rect x="0" y="0" width="600" height="420" fill="#7fa56a" opacity=".35"/>
+      <g class="area" tabindex="0" role="button" data-a="rwy" aria-label="Landas pacu"><rect x="30" y="40" width="540" height="56" fill="#24272b"/>
+        <g fill="#f5f5f2"><rect x="44" y="52" width="26" height="5"/><rect x="44" y="62" width="26" height="5"/><rect x="44" y="72" width="26" height="5"/><rect x="44" y="82" width="26" height="5"/><rect x="530" y="52" width="26" height="5"/><rect x="530" y="62" width="26" height="5"/><rect x="530" y="72" width="26" height="5"/><rect x="530" y="82" width="26" height="5"/></g>
+        <g fill="#f5f5f2"><rect x="100" y="66" width="30" height="4"/><rect x="160" y="66" width="30" height="4"/><rect x="220" y="66" width="30" height="4"/><rect x="280" y="66" width="30" height="4"/><rect x="340" y="66" width="30" height="4"/><rect x="400" y="66" width="30" height="4"/><rect x="460" y="66" width="30" height="4"/></g>
+        <text x="300" y="30" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="currentColor">Landas pacu (runway)</text></g>
+      <g class="area" tabindex="0" role="button" data-a="twy" aria-label="Landas hubung"><rect x="160" y="96" width="34" height="110" fill="#3a3e43"/><rect x="406" y="96" width="34" height="110" fill="#3a3e43"/><rect x="160" y="190" width="280" height="30" fill="#3a3e43"/>
+        <line x1="177" y1="100" x2="177" y2="205" stroke="#ffc400" stroke-width="2"/><line x1="423" y1="100" x2="423" y2="205" stroke="#ffc400" stroke-width="2"/><line x1="177" y1="205" x2="423" y2="205" stroke="#ffc400" stroke-width="2"/>
+        <text x="300" y="183" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="16" fill="currentColor">Landas hubung (taxiway)</text></g>
+      <g class="area" tabindex="0" role="button" data-a="apr" aria-label="Apron"><rect x="130" y="220" width="340" height="80" fill="#b9bdc0"/>
+        <g stroke="#8a8e92" stroke-width="1"><line x1="198" y1="220" x2="198" y2="300"/><line x1="266" y1="220" x2="266" y2="300"/><line x1="334" y1="220" x2="334" y2="300"/><line x1="402" y1="220" x2="402" y2="300"/><line x1="130" y1="260" x2="470" y2="260"/></g>
+        <text x="300" y="266" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="#15171a">Apron</text></g>
+      <rect x="170" y="300" width="260" height="34" fill="#e8e3d6" stroke="#9a948a"/><text x="300" y="322" text-anchor="middle" font-family="Barlow" font-size="14" fill="#15171a">Gedung terminal</text>
+      <g class="area" tabindex="0" role="button" data-a="land" aria-label="Jalan akses dan parkir kendaraan"><rect x="60" y="346" width="480" height="22" fill="#4a4e54"/><rect x="200" y="368" width="200" height="40" fill="#5b6066"/>
+        <text x="300" y="393" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="15" fill="#f5f5f2">Jalan akses &amp; parkir</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="kuis"><div class="wrap two">
+  <div>
+    <h2>Kuis singkat</h2>
+    <p>Enam soal untuk mengecek pemahaman. Pilih satu jawaban; pembahasannya muncul setelah kamu memilih.</p>
+    <div class="score"><b id="sc">0/6</b><span id="scmsg">Belum ada jawaban.</span><button class="btn o" type="button" id="reset">Ulangi kuis</button></div>
+  </div>
+  <div id="quiz"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>Resume pertemuan 2</h2>
+  <div class="task">
+    <div><b>Bahan pembentuk</b>Lentur: aspal, agregat, dan filler di atas base dan subbase. Kaku: beton (semen, air, agregat) dengan tulangan, di atas subbase.</div>
+    <div><b>Distribusi pembebanan</b>Pelat beton menyebarkan beban ke area yang luas. Pada perkerasan lentur, beban diteruskan berjenjang dan lebih terpusat di tanah dasar.</div>
+    <div><b>Kelebihan &amp; kekurangan</b>Kaku: biaya awal tinggi, umur panjang, pemeliharaan relatif kecil. Lentur: biaya awal rendah, pemeliharaan lebih besar, umur lebih pendek.</div>
+  </div>
+</div></section>
+
+<footer>Lab Infrastruktur Bandara · Materi kuliah Konstruksi Perkerasan, Viktor Suryan · Politeknik Penerbangan Palembang · CC BY 4.0</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ── Lapisan ── */
+const LAY={
+ f:[
+  ['l-asp',56,'Lapis permukaan (surface course)',['Aspal','Agregat kasar','Filler'],'Lapisan teratas yang langsung menerima beban roda dan gesekan. Harus kedap air, kesat, dan tahan aus. Agregat saling mengunci, aspal mengikat dan memberi kohesi, filler mengisi rongga di antara butiran.'],
+  ['l-base',84,'Lapis pondasi atas (base course)',['Agregat bergradasi','Atau agregat dengan bahan pengikat'],'Menerima beban dari lapis permukaan lalu menyebarkannya ke lapisan di bawahnya. Kekuatannya bergantung pada saling kunci dan gesekan antarbutir.'],
+  ['l-sub',96,'Lapis pondasi bawah (subbase course)',['Agregat alam','Sirtu / batu pecah'],'Meneruskan dan menyebarkan beban ke tanah dasar, sekaligus membantu drainase dan mencegah butiran halus tanah naik ke lapisan atas.'],
+  ['l-sg',64,'Tanah dasar (subgrade)',['Tanah asli atau timbunan','Dipadatkan'],'Penerima akhir seluruh beban. Pada perkerasan lentur, daya dukung tanah dasar sangat menentukan tebal lapisan di atasnya.']
+ ],
+ r:[
+  ['l-pcc',120,'Pelat beton (concrete slab)',['Semen','Air','Agregat','Tulangan'],'Pelat beton yang kaku menanggung beban melalui kekuatan lentur pelat itu sendiri dan menyebarkannya ke area yang luas. Semen mengikat agregat menjadi satu kesatuan yang masif.'],
+  ['l-sub',90,'Lapis pondasi bawah (subbase course)',['Agregat','Atau lean concrete'],'Memberi tumpuan yang seragam dan stabil bagi pelat beton serta membantu drainase.'],
+  ['l-sg',70,'Tanah dasar (subgrade)',['Tanah asli atau timbunan','Dipadatkan'],'Menerima beban yang sudah tersebar luas oleh pelat. Pada perkerasan kaku, tanah dasar tidak sebesar pengaruhnya dibanding pada perkerasan lentur.']
+ ]};
+let type='f',sel=0;
+const drawLayers=()=>{
+ const L=LAY[type];
+ $('layers').innerHTML=L.map((l,i)=>`<button type="button" class="layer ${l[0]}" style="height:${l[1]}px" aria-pressed="${i===sel}" data-i="${i}">${l[2].split(' (')[0]}</button>`).join('');
+ const l=L[sel];
+ $('info').innerHTML=`<h3>${l[2]}</h3><div class="mat">${l[3].map(m=>`<span>${m}</span>`).join('')}</div><p>${l[4]}</p>`;
+};
+$('layers').addEventListener('click',e=>{const b=e.target.closest('.layer');if(!b)return;sel=+b.dataset.i;drawLayers();});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;sel=0;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLayers();}));
+drawLayers();
+
+/* ── Distribusi beban ── */
+const svg=$('fig');let loaded=false;
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const gap=24,pw=(W-gap)/2,top=58,sg=H-58;
+ const panel=(x0,rigid)=>{
+  const cx=x0+pw/2;let o='';
+  o+=`<text x="${cx}" y="16" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="17" fill="currentColor">${rigid?'Kaku':'Lentur'}</text>`;
+  const ly=rigid?[[top,46,'#c3c7ca'],[top+46,30,'#c9a86a']]:[[top,16,'#24272b'],[top+16,30,'#5b6066'],[top+46,30,'#c9a86a']];
+  ly.forEach(l=>o+=`<rect x="${x0}" y="${l[0]}" width="${pw}" height="${l[1]}" fill="${l[2]}"/>`);
+  o+=`<rect x="${x0}" y="${top+76}" width="${pw}" height="${sg-top-76}" fill="#7a5434" opacity=".85"/>`;
+  const d=loaded?6:0;
+  o+=`<g class="wheel" style="transform:translateY(${d}px)"><circle cx="${cx}" cy="${top-18}" r="16" fill="#15171a" stroke="#f5f5f2" stroke-width="3"/><circle cx="${cx}" cy="${top-18}" r="5" fill="#9aa0a6"/></g>`;
+  const op=loaded?1:0;
+  if(rigid){
+   const hw=pw*0.46;
+   o+=`<polygon class="press" opacity="${op}" points="${cx-hw},${top+76} ${cx+hw},${top+76} ${cx+hw},${top+76+18} ${cx-hw},${top+76+18}" fill="#d7262e" opacity="${op*0.85}"/>`;
+   o+=`<g class="press" opacity="${op}">${[...Array(7)].map((_,i)=>{const x=cx-hw+i*(2*hw/6);return `<line x1="${x}" y1="${top+48}" x2="${x}" y2="${top+72}" stroke="#d7262e" stroke-width="2.5" marker-end="url(#ah)"/>`}).join('')}</g>`;
+  }else{
+   const hw0=12,hw1=pw*0.22;
+   o+=`<polygon class="press" opacity="${op*0.55}" points="${cx-hw0},${top} ${cx+hw0},${top} ${cx+hw1},${top+76} ${cx-hw1},${top+76}" fill="#d7262e"/>`;
+   o+=`<path class="press" opacity="${op}" d="M${cx-hw1-10},${top+76} Q${cx-hw1*0.4},${top+76} ${cx},${top+76+44} Q${cx+hw1*0.4},${top+76} ${cx+hw1+10},${top+76} Z" fill="#d7262e"/>`;
+  }
+  o+=`<text x="${x0+6}" y="${sg-8}" font-family="Barlow" font-size="13" fill="#f5f5f2">tanah dasar</text>`;
+  return o;
+ };
+ svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d7262e"/></marker></defs>`+panel(0,true)+panel(pw+gap,false)+
+ `<text x="${W/2}" y="${H-14}" text-anchor="middle" font-family="Barlow" font-size="14" fill="currentColor">${loaded?'Kaku: tekanan rendah dan merata · Lentur: tekanan terpusat di bawah roda':'Tekan “Beri beban”'}</text>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('load').addEventListener('click',()=>{loaded=!loaded;$('load').textContent=loaded?'Angkat beban':'Beri beban';draw();});
+
+/* ── Kaku atau lentur ── */
+const PR=[
+ ['Lalu lintas berat, misalnya landasan pesawat besar','k','Kaku umum dipakai untuk jalan kelas tinggi dan lapangan terbang'],
+ ['Biaya awal konstruksi harus rendah','l','Lentur: biaya awal konstruksi rendah'],
+ ['Biaya pemeliharaan harus seminimal mungkin','k','Kaku: biaya pemeliharaan relatif kecil'],
+ ['Umur rencana panjang (lebih dari 20 tahun)','k','Kaku: umur rencana dapat mencapai 20–40 tahun'],
+ ['Kondisi drainase di lokasi kurang baik','k','Kaku lebih tahan terhadap drainase yang buruk'],
+ ['Daya dukung tanah dasar lemah','k','Kekuatan kaku ditentukan pelat beton; tanah dasar tidak begitu menentukan'],
+ ['Kerusakan tidak boleh cepat menjalar','l','Kerusakan lentur tidak merambat, kecuali bila terendam air'],
+ ['Mutu campuran harus mudah dikendalikan','k','Adukan beton lebih mudah dikontrol']
+];
+$('prio').innerHTML=PR.map((p,i)=>`<label><input type="checkbox" id="p${i}" ${[0,3].includes(i)?'checked':''}> ${p[0]}</label>`).join('');
+const score=()=>{
+ let k=0,l=0;const w=[];
+ PR.forEach((p,i)=>{if($('p'+i).checked){p[1]==='k'?k++:l++;w.push(p[2]);}});
+ const m=Math.max(k,l,1);
+ $('mk').style.width=(k/m*100)+'%';$('ml').style.width=(l/m*100)+'%';$('nk').textContent=k;$('nl').textContent=l;
+ $('verdict').textContent=!k&&!l?'Centang minimal satu kondisi.':k>l?'Perkerasan kaku lebih unggul':l>k?'Perkerasan lentur lebih unggul':'Seimbang, perlu kajian lebih rinci';
+ $('why').innerHTML=w.map(x=>`<li>${x}</li>`).join('');
+};
+$('prio').addEventListener('change',score);score();
+
+/* ── Tabel ── */
+const T=[['Penggunaan','Umumnya untuk jalan kelas tinggi dan perkerasan lapangan terbang','Dapat untuk semua tingkat volume lalu lintas'],['Spesifikasi','Pencampuran adukan mudah dikontrol','Kendali mutu campuran lebih rumit'],['Drainase','Lebih tahan terhadap kondisi drainase yang buruk','Sulit bertahan terhadap kondisi drainase yang buruk'],['Umur rencana','Dapat mencapai 20–40 tahun','Relatif pendek, 10–20 tahun'],['Kerusakan','Kerusakan menyebar dengan cepat dalam waktu singkat','Kerusakan tidak merambat ke bagian lain, kecuali jika terendam air'],['Biaya awal','Tinggi','Rendah'],['Biaya pemeliharaan','Relatif kecil','Lebih besar'],['Kekuatan konstruksi','Ditentukan kekuatan pelat beton (tanah dasar tidak begitu menentukan)','Ditentukan tebal setiap lapisan dan daya dukung tanah dasar'],['Tebal konstruksi','Tebal pelat beton, tidak termasuk pondasi','Tebal seluruh lapisan di atas tanah dasar']];
+$('cmp').innerHTML=T.map(r=>`<tr><td data-l="Parameter">${r[0]}</td><td data-l="Kaku">${r[1]}</td><td data-l="Lentur">${r[2]}</td></tr>`).join('');
+
+/* ── Denah bandara ── */
+const A={
+ rwy:['Landas pacu (runway)','Lentur maupun kaku sama-sama dipakai. Banyak runway di Indonesia memakai perkerasan lentur (aspal); ujung runway yang sering menerima beban berat kadang dibuat kaku.'],
+ twy:['Landas hubung (taxiway)','Lentur atau kaku. Bagian yang sering dilewati pesawat dengan kecepatan rendah dan beban penuh, misalnya dekat ujung runway dan apron, perlu perhatian khusus.'],
+ apr:['Apron','Umumnya perkerasan kaku. Pesawat diam lama di satu titik (beban statis), dan tumpahan bahan bakar atau oli dapat merusak aspal.'],
+ land:['Jalan akses dan parkir kendaraan','Umumnya perkerasan lentur karena bebannya kendaraan darat. Perhitungannya mengikuti standar perkerasan jalan, bukan standar sisi udara.']
+};
+document.querySelectorAll('.area').forEach(g=>{const f=()=>{const a=A[g.dataset.a];$('ainfo').innerHTML=`<h3>${a[0]}</h3><p>${a[1]}</p>`;};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+
+/* ── Kuis ── */
+const Q=[
+ ['Stabilitas perkerasan lentur terutama bergantung pada…',['Kesatuan material yang diikat semen secara masif','Saling kunci antarmaterial, gesekan antarpartikel, dan kohesi','Jumlah tulangan baja di dalam lapisan','Tebal pelat beton saja'],1,'Perkerasan lentur mengandalkan interlocking, gesekan, dan kohesi. Kesatuan material berikat semen adalah ciri perkerasan kaku.'],
+ ['Bahan pembentuk lapis permukaan perkerasan lentur adalah…',['Semen, air, dan agregat','Aspal, agregat kasar, dan filler','Tanah asli yang dipadatkan','Beton dan tulangan'],1,'Lapis permukaan lentur tersusun dari aspal sebagai pengikat, agregat kasar, dan filler pengisi rongga.'],
+ ['Pada perkerasan kaku, beban dari pelat diteruskan ke tanah dasar melalui…',['Lapis pondasi atas dan pondasi bawah','Lapis pondasi bawah (subbase)','Lapis aspal tipis','Langsung tanpa lapisan apa pun'],1,'Perkerasan kaku: pelat beton → lapis pondasi bawah → tanah dasar.'],
+ ['Umur rencana perkerasan kaku dapat mencapai…',['5–10 tahun','10–20 tahun','20–40 tahun','Lebih dari 60 tahun'],2,'Perkerasan kaku dapat mencapai 20–40 tahun, sedangkan lentur relatif pendek, 10–20 tahun.'],
+ ['Kekuatan konstruksi perkerasan lentur ditentukan oleh…',['Kekuatan pelat beton','Tebal setiap lapisan dan daya dukung tanah dasar','Mutu semen yang dipakai','Jarak antarsambungan pelat'],1,'Pada lentur, tebal lapisan dan daya dukung tanah dasar menentukan. Pada kaku, kekuatan pelat yang menentukan.'],
+ ['Pernyataan yang benar tentang biaya adalah…',['Kaku: biaya awal rendah, pemeliharaan besar','Lentur: biaya awal tinggi, pemeliharaan kecil','Kaku: biaya awal tinggi, pemeliharaan relatif kecil','Keduanya sama'],2,'Perkerasan kaku mahal di awal tetapi pemeliharaannya relatif kecil; lentur sebaliknya.']
+];
+let ans={};
+const drawQ=()=>{
+ $('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}"></p></div>`).join('');
+ ans={};upd();
+};
+const upd=()=>{const n=Object.keys(ans).length,c=Object.values(ans).filter(Boolean).length;$('sc').textContent=c+'/6';$('scmsg').textContent=!n?'Belum ada jawaban.':n<6?`${n} dari 6 soal terjawab.`:c===6?'Sempurna!':c>=4?'Bagus, cek lagi pembahasan yang salah.':'Baca ulang bagian lapisan dan tabel perbandingan.';};
+$('quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const box=b.parentElement,i=+box.dataset.q;if(i in ans)return;
+ const j=+b.dataset.j,ok=j===Q[i][2];ans[i]=ok;
+ box.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===Q[i][2])x.classList.add('right');});
+ if(!ok)b.classList.add('wrong');
+ const f=$('fb'+i);f.textContent=(ok?'Benar. ':'Belum tepat. ')+Q[i][3];f.style.display='block';upd();
+});
+$('reset').addEventListener('click',drawQ);
+drawQ();
+}
+</script>
+</body>
+</html>

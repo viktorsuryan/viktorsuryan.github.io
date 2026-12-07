@@ -239,13 +239,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>Math.round(n).toLocaleString('id-ID');
 
 const arts=[
+ ['MOD','Jenis dan bahan perkerasan: lentur atau kaku?','Modul interaktif Konstruksi Perkerasan pertemuan 2: lapisan yang bisa diklik, simulasi beban roda, dan kuis.','Buka modul →','materi/bahan-perkerasan.html'],
  ['PCR','Dari ACN-PCN ke ACR-PCR','Apa yang berubah dalam pelaporan kekuatan perkerasan, dan dampaknya bagi bandara di Indonesia.','Segera'],
  ['PCI','Menilai kondisi perkerasan dengan PCI','Jenis kerusakan, cara survei, dan menghitung indeks kondisi perkerasan.','Segera'],
  ['RUB','Endapan karet di landas pacu','Mengapa terbentuk, pengaruhnya pada kekesatan, dan metode pembersihannya.','Segera'],
  ['RWY','Menentukan panjang landas pacu','Panjang referensi pesawat dan koreksi lingkungan, dengan contoh hitungan.','Terbit'],
  ['FOD','FOD dan inspeksi sisi udara','Sumber, risiko, dan prosedur inspeksi rutin landasan.','Segera']
 ];
-$('arts').innerHTML=arts.map(a=>`<div class="row"><span class="tag">${esc(a[0])}</span><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div><span class="st">${esc(a[3])}</span></div>`).join('');
+$('arts').innerHTML=arts.map(a=>{const inner=`<span class="tag"${a[4]?' style="background:var(--yel);color:var(--asph)"':''}>${esc(a[0])}</span><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div><span class="st">${esc(a[3])}</span>`;return a[4]?`<a class="row" href="${esc(a[4])}" style="text-decoration:none">${inner}</a>`:`<div class="row">${inner}</div>`;}).join('');
 
 const tools=[
  ['RWY','Koreksi panjang landas pacu','Elevasi, suhu, dan kemiringan.','Tersedia'],
